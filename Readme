@@ -1,0 +1,88 @@
+Assignment 04 — Distributed Systems Chat (Go)
+
+##  Description
+This project implements a *real-time chat system* using Go TCP networking and concurrency.
+
+It modifies the previous RPC chat example to use:
+- Goroutines
+- Mutex for safe shared data access
+- Broadcasting messages to all connected clients (no self-echo)
+
+Multiple clients can connect to one server and send/receive messages in real time.
+
+---
+
+##  Features
+
+✔ Notify all clients when a new user joins  
+✔ Broadcast all messages to all other clients  
+✔ Prevent message echo to sender  
+✔ Show leave messages when a client exits  
+✔ Concurrent handling of clients using goroutines  
+
+---
+
+##  Files
+
+- server.go → Chat server (listens on port 1234, tracks clients, broadcasts)
+- client.go → Client program (connect, send messages, receive updates)
+- README.md → Documentation
+
+---
+
+## How to Run
+
+### ⿡ Start the server
+```bash
+go run server.go
+
+You should see:
+
+Chat server running on port 1234...
+
+⿢ Start multiple clients
+
+Open multiple terminals and run:
+
+go run client.go
+
+
+---
+
+Example Output
+
+User [Client1] joined.
+User [Client2] joined.
+[Client1]: Hello
+[Client2]: Hi
+User [Client1] left.
+
+
+---
+
+Implementation Notes
+
+Each client runs in its own goroutine
+
+sync.Mutex protects shared client map
+
+No self-broadcast for sender
+
+When client sends "exit" → disconnect cleanly
+
+✅ Requirements Covered
+
+- Multi-client real-time communication
+- Broadcasting without self-echo
+- Concurrency using goroutines
+- Shared memory protection with mutex
+- Join & leave notifications
+- TCP-based (no RPC)
+- Dedicated GitHub repo for the assignment
+
+
+Future Improvements
+
+- Add usernames instead of auto-generated IDs
+- Include timestamps in messages
+- Support private messaging between clients
